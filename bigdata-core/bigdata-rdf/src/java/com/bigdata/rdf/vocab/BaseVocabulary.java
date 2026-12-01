@@ -308,6 +308,18 @@ abstract public class BaseVocabulary implements Vocabulary, Externalizable {
                 
             }
             
+            /*
+             * The factory may hand back a shared singleton (e.g., xsd:boolean)
+             * on which a mock IV was cached by earlier query processing.
+             */
+            final IV old = value.getIV();
+
+            if (old != null && old.isNullIV()) {
+
+                value.clearInternalValue();
+
+            }
+
             // Cache the IV on the Value.
             value.setIV(iv);
 
