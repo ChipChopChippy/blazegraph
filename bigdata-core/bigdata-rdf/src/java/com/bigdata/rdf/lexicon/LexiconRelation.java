@@ -3332,6 +3332,7 @@ public class LexiconRelation extends AbstractRelation<BigdataValue>
      * @see #getTerms(Collection), Use this method to resolve {@link Value} to
      *      their {@link IV}s efficiently.
      */
+    @Deprecated
     @SuppressWarnings("rawtypes")
     final public IV getIV(final Value value) {
 

@@ -65,6 +65,7 @@ public interface IAccessPathExpander<E> extends Serializable {
      *             be layer, it should be layered as an annotation.  See
      *             https://sourceforge.net/apps/trac/bigdata/ticket/231.
      */
+    @Deprecated
     boolean backchain();
 
     /**

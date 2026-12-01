@@ -2277,6 +2277,7 @@ class DirectoryPage extends AbstractPage implements IDirectoryData {
 	 * @deprecated with
 	 *             {@link #splitDirectoryPage(DirectoryPage, int, DirectoryPage)}
 	 */
+    @Deprecated
     private void redistributeBuddyTables(final int oldDepth,
             final int newDepth, final DirectoryPage oldDir,
             final DirectoryPage newDir) {

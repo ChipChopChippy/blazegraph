@@ -360,21 +360,6 @@ final public class WeakValueCache<K,T>
         
     }
     
-    /**
-	 * This reports some statistics gathered during the cache use. The execution
-	 * of this finalizer is NOT required for the correct functioning of the
-	 * cache.
-	 */
-    protected void finalize()
-    	throws Throwable
-    {
-        
-        super.finalize();
-        
-        reportStatistics( false );
-        
-    }
-        
     synchronized public void put( K oid, T obj, boolean dirty )
     {
 

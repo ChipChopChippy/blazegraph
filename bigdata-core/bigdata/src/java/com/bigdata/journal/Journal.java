@@ -3326,6 +3326,7 @@ public class Journal extends AbstractJournal implements IConcurrencyManager,
      * 
      * @see ITransactionService#nextTimestamp()
      */
+    @Deprecated
     final public long nextTimestamp() {
     
         return localTransactionManager.nextTimestamp();

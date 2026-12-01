@@ -381,6 +381,7 @@ public interface IPredicate<E> extends BOp, Cloneable, Serializable {
      * @deprecated Unions of predicates must be handled explicitly as a union of
      *             pipeline operators reading against the different predicate.
      */
+    @Deprecated
     public String getRelationName(int index);
     
     /**
@@ -388,6 +389,7 @@ public interface IPredicate<E> extends BOp, Cloneable, Serializable {
      * 
      * @deprecated per {@link #getRelationName(int)}.
      */
+    @Deprecated
     public int getRelationCount();
     
     /**
@@ -530,6 +532,7 @@ public interface IPredicate<E> extends BOp, Cloneable, Serializable {
      * @deprecated This is only used in a few places, which should probably use
      *             {@link BOpUtility#getArgumentVariableCount(BOp)} instead.
      */
+    @Deprecated
     public int getVariableCount();
     
     /**
@@ -591,6 +594,7 @@ public interface IPredicate<E> extends BOp, Cloneable, Serializable {
      * @deprecated by {@link IElement#get(int)} which does exactly what this
      *             method is trying to do.
      */
+    @Deprecated
     public IConstant<?> get(E e, int index);
 
     /**
@@ -669,6 +673,7 @@ public interface IPredicate<E> extends BOp, Cloneable, Serializable {
      * @deprecated This will be modified to use a scalar relation name per
      *             {@link #getOnlyRelationName()}.
      */
+    @Deprecated
     public IPredicate<E> setRelationName(String[] relationName);
     
     /**

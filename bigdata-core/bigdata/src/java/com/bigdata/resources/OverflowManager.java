@@ -166,6 +166,7 @@ abstract public class OverflowManager extends IndexManager {
      *             rate at which a DS can shed shards by moving them to other
      *             nodes.
      */
+    @Deprecated
     protected final int maximumMoves;
 
     /**
@@ -180,6 +181,7 @@ abstract public class OverflowManager extends IndexManager {
      *             tests so we need a way to replace that functionality before
      *             this can be taken out.
      */
+    @Deprecated
     protected final int maximumMovesPerTarget;
 
     /**
@@ -201,6 +203,7 @@ abstract public class OverflowManager extends IndexManager {
      * @deprecated merges are now performed in priority order while time remains
      *             in a given asynchronous overflow cycle.
      */
+    @Deprecated
     protected final int maximumOptionalMergesPerOverflow;
 
     /**
@@ -209,6 +212,7 @@ abstract public class OverflowManager extends IndexManager {
      * @deprecated merges are now performed in priority order while time remains
      *             in a given asynchronous overflow cycle.
      */
+    @Deprecated
     protected final int maximumJournalsPerView;
 
     /**
@@ -217,6 +221,7 @@ abstract public class OverflowManager extends IndexManager {
      * @deprecated merges are now performed in priority order while time remains
      *             in a given asynchronous overflow cycle.
      */
+    @Deprecated
     protected final int maximumSegmentsPerView;
     
     /**
@@ -267,6 +272,7 @@ abstract public class OverflowManager extends IndexManager {
      * 
      * @deprecated This is no longer used, even for testing.
      */
+    @Deprecated
     private final int overflowMaxCount;
     
     /**
@@ -361,6 +367,7 @@ abstract public class OverflowManager extends IndexManager {
      * @deprecated by {@link #mergeServiceCorePoolSize} and
      *             {@link #buildServiceCorePoolSize}
      */
+    @Deprecated
     protected final int overflowTasksConcurrent;
     
     /**
@@ -475,6 +482,7 @@ abstract public class OverflowManager extends IndexManager {
          * 
          * @deprecated This is no longer used, even for testing.
          */
+        @Deprecated
         String OVERFLOW_MAX_COUNT = OverflowManager.class.getName()
                 + ".overflowMaxCount";
 
@@ -589,6 +597,7 @@ abstract public class OverflowManager extends IndexManager {
          * @deprecated Hot splits are not implemented and this option does not
          *             do anything.  It will be going away soon.
          */
+        @Deprecated
         String HOT_SPLIT_THRESHOLD = OverflowManager.class.getName()
                 + ".hotSplitThreshold";
         
@@ -677,6 +686,7 @@ abstract public class OverflowManager extends IndexManager {
          *             to restrict the rate at which a DS can shed shards by
          *             moving them to other nodes.
          */
+        @Deprecated
         String MAXIMUM_MOVES = OverflowManager.class.getName()
                 + ".maximumMoves";
 
@@ -706,6 +716,7 @@ abstract public class OverflowManager extends IndexManager {
          *             unit tests so we need a way to replace that functionality
          *             before this can be taken out.
          */
+        @Deprecated
         String MAXIMUM_MOVES_PER_TARGET = OverflowManager.class.getName()
                 + ".maximumMovesPerTarget";
 
@@ -765,6 +776,7 @@ abstract public class OverflowManager extends IndexManager {
 		 * @deprecated merges are now performed in priority order while time
 		 *             remains in a given asynchronous overflow cycle.
 		 */
+        @Deprecated
         String MAXIMUM_OPTIONAL_MERGES_PER_OVERFLOW = OverflowManager.class
                 .getName()
                 + ".maximumOptionalMergesPerOverflow";
@@ -830,6 +842,7 @@ abstract public class OverflowManager extends IndexManager {
          * @deprecated merges are now performed in priority order while time
          *             remains in a given asynchronous overflow cycle.
          */
+        @Deprecated
         String MAXIMUM_JOURNALS_PER_VIEW = OverflowManager.class.getName()
                 + ".maximumJournalsPerView";
 
@@ -862,6 +875,7 @@ abstract public class OverflowManager extends IndexManager {
          * @deprecated merges are now performed in priority order while time
          *             remains in a given asynchronous overflow cycle.
          */
+        @Deprecated
         String MAXIMUM_SEGMENTS_PER_VIEW = OverflowManager.class.getName()
                 + ".maximumSegmentsPerView";
 
@@ -910,6 +924,7 @@ abstract public class OverflowManager extends IndexManager {
          *             with a minimum goal of an incremental build for each
          *             index partition having data on the previous journal.
          */
+        @Deprecated
         String OVERFLOW_TIMEOUT = OverflowManager.class.getName() + ".timeout";
 
         /**
@@ -927,6 +942,7 @@ abstract public class OverflowManager extends IndexManager {
          * @deprecated by {@link #MERGE_SERVICE_CORE_POOL_SIZE} and
          *             {@link #BUILD_SERVICE_CORE_POOL_SIZE}.
          */
+        @Deprecated
         String OVERFLOW_TASKS_CONCURRENT = OverflowManager.class.getName()
                 + ".overflowTasksConcurrent";
 
@@ -942,6 +958,7 @@ abstract public class OverflowManager extends IndexManager {
          *             with a minimum goal of an incremental build for each
          *             index partition having data on the previous journal.
          */
+        @Deprecated
         String OVERFLOW_CANCELLED_WHEN_JOURNAL_FULL = OverflowManager.class
                 .getName()
                 + ".overflowCancelledWhenJournalFull";

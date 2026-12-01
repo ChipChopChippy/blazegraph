@@ -1714,6 +1714,7 @@ abstract public class AbstractBTree implements IIndex, IAutoboxBTree,
      * @see <a href="https://sourceforge.net/apps/trac/bigdata/ticket/461">
      *      KeyAfterPartitionException </a>
      */
+    @Deprecated
     final protected boolean rangeCheck(final byte[] key,
             final boolean allowUpperBound) {
 

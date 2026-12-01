@@ -68,6 +68,7 @@ public class DefaultTupleSerializer<K extends Object, V extends Object>
      * 
      * @deprecated by {@link IndexMetadata.Options#KEY_BUILDER_FACTORY}
      */
+    @Deprecated
     static public final IKeyBuilderFactory getDefaultKeyBuilderFactory() {
         
         return new DefaultKeyBuilderFactory(new Properties());
@@ -79,6 +80,7 @@ public class DefaultTupleSerializer<K extends Object, V extends Object>
      * 
      * @deprecated by {@link IndexMetadata.Options#LEAF_KEYS_CODER}
      */
+    @Deprecated
     static public final IRabaCoder getDefaultLeafKeysCoder() {
         
         return DefaultFrontCodedRabaCoder.INSTANCE;
@@ -92,6 +94,7 @@ public class DefaultTupleSerializer<K extends Object, V extends Object>
      * 
      * @deprecated by {@link IndexMetadata.Options#LEAF_VALUES_CODER}
      */
+    @Deprecated
     static public final IRabaCoder getDefaultValuesCoder() {
         
         return CanonicalHuffmanRabaCoder.INSTANCE;

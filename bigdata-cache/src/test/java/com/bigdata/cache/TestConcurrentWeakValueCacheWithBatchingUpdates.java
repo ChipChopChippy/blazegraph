@@ -139,7 +139,7 @@ public class TestConcurrentWeakValueCacheWithBatchingUpdates extends TestCase2 {
 
                     final long n = r.nextLong();
 
-                    junkMap.put(new Long(n), "" + n);
+                    junkMap.put(Long.valueOf(n), "" + n);
 
                 }
 

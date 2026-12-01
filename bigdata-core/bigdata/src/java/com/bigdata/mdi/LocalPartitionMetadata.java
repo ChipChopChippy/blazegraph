@@ -68,6 +68,7 @@ public class LocalPartitionMetadata implements IPartitionMetadata,
      * 
      * @deprecated
      */
+    @Deprecated
     protected final static transient int MAX_HISTORY_LENGTH = 0;//4 * Bytes.kilobyte32;
     
     /**
@@ -82,6 +83,7 @@ public class LocalPartitionMetadata implements IPartitionMetadata,
      * @deprecated MoveTask manages without this field (it was required by the
      *             previous MOVE implementation).
      */
+    @Deprecated
     private int sourcePartitionId;
     
     /**
@@ -382,6 +384,7 @@ public class LocalPartitionMetadata implements IPartitionMetadata,
      * @deprecated MoveTask manages without this field (it was required by the
      *             previous MOVE implementation).
      */
+    @Deprecated
     final public int getSourcePartitionId() {
         
         return sourcePartitionId;

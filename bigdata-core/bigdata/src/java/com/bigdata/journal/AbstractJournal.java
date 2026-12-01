@@ -2987,6 +2987,7 @@ public abstract class AbstractJournal implements IJournal/* , ITimestampService 
 	 * that.  Or you can open a journal using the alternate root block by specifying
 	 * {@link Options#ALTERNATE_ROOT_BLOCK}
 	 */
+	@Deprecated
 	public void rollback() {
 
 		final WriteLock lock = _fieldReadWriteLock.writeLock();
@@ -5682,6 +5683,7 @@ public abstract class AbstractJournal implements IJournal/* , ITimestampService 
      * 
      * @deprecated by {@link #register(String, IndexMetadata)}
      */
+    @Deprecated
     @Override
 	final public BTree registerIndex(final String name, final IndexMetadata metadata) {
 
