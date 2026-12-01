@@ -128,6 +128,117 @@ cached, the trials were short, and the load generator shared the server's
 machine. Results do not cover cold-disk reads, updates, or remote services and
 should not be generalized to other workloads.
 
+#### Experimental embedded journal executor ####
+
+Applications embedding a local database can opt the journal's shared executor
+into virtual threads by setting this property before creating the journal or
+`BigdataSail`:
+
+```java
+properties.setProperty(Journal.Options.VIRTUAL_EXECUTOR, "true");
+```
+
+The property name is `com.bigdata.journal.Journal.virtualExecutor`. It defaults
+to `true`; set it to `false` to restore platform threads. This
+option is separate from the server's Jetty request-dispatch setting. It affects
+shared journal work, including internal query tasks, not just queries or the
+application's calling threads. Other executors and existing read and transaction
+limits are unchanged.
+
+This compatibility-oriented prototype retains the existing cached thread pool
+and reuses its virtual workers; it is not a virtual-thread-per-task executor.
+Like the original pool, it has no practical maximum worker count. Virtual
+threads do not remove CPU, memory, or database concurrency constraints, and
+per-thread resources can still be retained. Benchmark and monitor the actual
+workload before enabling it. The code targets Java 21 bytecode; the embedded
+query smoke test also ran on Java 21. Benchmark results follow.
+
+##### Embedded executor benchmark #####
+
+On 1 December 2026, an in-process benchmark on the Windows 11 machine and JDK
+described above compared sequential platform and virtual executor runs. It
+loaded 12,000 triples into a transient store and used platform-thread callers
+for a bound lookup, a 100-row join, and `COUNT(*)`. Each case had two trials,
+each with a two-second warmup and a five-second measurement. Results were
+checked, and an executor probe confirmed the selected thread type.
+
+The table gives the median completed queries per second and the median of the
+per-trial p95 latencies. Throughput includes time to finish in-flight queries.
+
+| Workload | Concurrent callers | Platform queries/s | Platform p95 | Virtual queries/s | Virtual p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lookup | 1 | 59.7 | 18.7 ms | 86.5 | 14.2 ms |
+| Lookup | 4 | 299.5 | 20.7 ms | 463.3 | 12.4 ms |
+| Lookup | 16 | 1,215.6 | 24.6 ms | 8,604.5 | 11.4 ms |
+| Join | 1 | 44.1 | 48.2 ms | 74.9 | 16.5 ms |
+| Join | 4 | 235.8 | 25.6 ms | 760.4 | 13.4 ms |
+| Join | 16 | 840.6 | 34.7 ms | 2,506.6 | 14.9 ms |
+| Count | 1 | 75.3 | 16.8 ms | 102.5 | 12.8 ms |
+| Count | 4 | 255.1 | 42.2 ms | 377.1 | 12.4 ms |
+| Count | 16 | 1,577.8 | 12.4 ms | 4,081.1 | 12.0 ms |
+
+These short, synthetic runs suggest potential for this workload, but do not
+establish a general speedup or its cause. The host was shared, the platform run
+always preceded the virtual run, and results varied substantially between
+repetitions. CPU, memory, worker counts, cold-disk reads, updates and remote
+services were not measured. The option remains disabled by default.
+
+##### Embedded executor comparison on JDK 25 #####
+
+The same benchmark was repeated on 1 December 2026 using Oracle JDK 25.0.1.
+The thread-type probes and result checks passed. The table uses the same
+two-trial medians and units as the JDK 27 comparison above.
+
+| Workload | Concurrent callers | Platform queries/s | Platform p95 | Virtual queries/s | Virtual p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lookup | 1 | 80.9 | 13.6 ms | 83.6 | 13.5 ms |
+| Lookup | 4 | 373.8 | 12.5 ms | 402.8 | 12.5 ms |
+| Lookup | 16 | 1,634.0 | 12.3 ms | 12,937.1 | 10.7 ms |
+| Join | 1 | 75.3 | 14.3 ms | 110.3 | 14.1 ms |
+| Join | 4 | 336.5 | 13.9 ms | 704.6 | 13.3 ms |
+| Join | 16 | 1,429.3 | 13.8 ms | 1,320.8 | 13.8 ms |
+| Count | 1 | 87.3 | 12.9 ms | 102.8 | 12.8 ms |
+| Count | 4 | 377.4 | 12.5 ms | 402.8 | 12.5 ms |
+| Count | 16 | 1,673.6 | 12.3 ms | 11,656.8 | 11.0 ms |
+
+One 16-caller virtual join trial took approximately 63.7 seconds in total,
+including the five-second measurement window; the other took approximately 5.0
+seconds. Their throughputs were 198.7 and 2,442.9 queries/s respectively.
+The cause of the delay was not established, and the p95 query latency does not
+capture time spent finishing the trial outside measured queries. This outlier,
+the small sample and the shared host make these results unsuitable for a
+general performance conclusion.
+
+##### Embedded comparison across JDK versions #####
+
+On 1 December 2026, the same embedded benchmark was run on Oracle JDK 21.0.9,
+25.0.1 and 27.0.1.1. Each JVM used the same Java 21-targeted benchmark code,
+compiled core classes and existing standalone shaded JAR for dependencies.
+Runs were sequential: platform then virtual on JDK 21, followed by JDK 25 and
+JDK 27. Thread-type probes and query result checks passed in every run.
+
+Each cell reports median completed queries per second and, after the slash,
+the median per-trial p95 query latency in milliseconds. There were two trials
+per cell, with two seconds of warmup and a five-second measurement window;
+throughput includes time to finish in-flight work.
+
+| Workload | Callers | JDK 21 platform | JDK 21 virtual | JDK 25 platform | JDK 25 virtual | JDK 27 platform | JDK 27 virtual |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lookup | 1 | 68.8 / 16.1 | 96.2 / 23.6 | 77.5 / 14.7 | 88.2 / 13.7 | 78.2 / 13.8 | 94.8 / 13.9 |
+| Lookup | 4 | 278.0 / 16.1 | 758.3 / 18.7 | 376.4 / 13.0 | 396.3 / 12.5 | 362.1 / 12.7 | 437.1 / 13.0 |
+| Lookup | 16 | 1,343.4 / 16.4 | 3,480.3 / 20.1 | 1,625.4 / 12.6 | 9,123.0 / 11.3 | 1,527.8 / 12.6 | 5,280.0 / 12.2 |
+| Join | 1 | 60.9 / 23.7 | 106.4 / 27.6 | 74.0 / 15.3 | 112.1 / 14.1 | 75.2 / 14.3 | 82.0 / 16.1 |
+| Join | 4 | 265.1 / 29.4 | 351.0 / 29.2 | 368.4 / 14.5 | 671.6 / 13.3 | 331.2 / 13.8 | 439.0 / 15.4 |
+| Join | 16 | 550.0 / 52.1 | 701.6 / 57.3 | 1,068.7 / 20.7 | 2,270.6 / 13.8 | 943.7 / 23.3 | 1,113.3 / 26.3 |
+| Count | 1 | 73.9 / 16.1 | 126.5 / 16.0 | 106.5 / 12.8 | 98.4 / 13.0 | 87.3 / 12.9 | 95.8 / 12.8 |
+| Count | 4 | 279.7 / 16.2 | 468.0 / 16.0 | 432.9 / 12.4 | 414.2 / 12.5 | 372.3 / 12.5 | 404.6 / 12.7 |
+| Count | 16 | 1,316.2 / 20.0 | 5,027.4 / 17.8 | 1,631.0 / 12.4 | 5,939.5 / 12.0 | 1,559.3 / 12.4 | 6,070.1 / 11.9 |
+
+These are synthetic, warm in-memory results on a shared Windows host, not a
+controlled ranking of JDKs. Run order was fixed, trials were short, and
+results varied across repetitions, including the previous JDK 25 run above.
+They do not measure memory, CPU, cold-disk reads, updates or remote services.
+
 The Maven build also compiles the Angular 22 and Angular Material 3 Workbench
 included in the WAR. The previous jQuery Workbench remains available at
 `/legacy.html`.
