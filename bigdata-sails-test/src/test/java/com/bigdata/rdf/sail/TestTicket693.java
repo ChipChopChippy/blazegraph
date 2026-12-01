@@ -23,6 +23,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 package com.bigdata.rdf.sail;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.Properties;
@@ -137,7 +138,7 @@ bigdata results:
 	  	/*
 	  	 * Query(ies) demonstrating your bug.
 	  	 */
-        final String withPath = IOUtils.toString(getClass().getResourceAsStream("ticket693.txt"));
+        final String withPath = IOUtils.toString(getClass().getResourceAsStream("ticket693.txt"), StandardCharsets.UTF_8);
         
         final String dumpStore = "select * where { ?s ?p ?o . }";
             

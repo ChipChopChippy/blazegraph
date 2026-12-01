@@ -165,6 +165,18 @@ public class LexiconRelation extends AbstractRelation<BigdataValue>
      */
     private final BlobsIndexHelper h = new BlobsIndexHelper();
 
+    private static RuntimeException constructorFailure(final String option,
+            final InvocationTargetException exception) {
+        final Throwable cause = exception.getCause();
+        if (cause instanceof Error) {
+            throw (Error) cause;
+        }
+        if (cause instanceof RuntimeException) {
+            return (RuntimeException) cause;
+        }
+        return new IllegalArgumentException(option, cause);
+    }
+
 	@SuppressWarnings("unchecked")
     protected Class<BigdataValueFactory> determineValueFactoryClass() {
 
@@ -614,12 +626,11 @@ public class LexiconRelation extends AbstractRelation<BigdataValue>
                 final Class<IExtensionFactory> xfc = 
                     determineExtensionFactoryClass();
 
-                xFactory = xfc.newInstance();
+                xFactory = xfc.getDeclaredConstructor().newInstance();
 
-            } catch (InstantiationException e) {
-                throw new IllegalArgumentException(
-                        AbstractTripleStore.Options.EXTENSION_FACTORY_CLASS, e);
-            } catch (IllegalAccessException e) {
+            } catch (InvocationTargetException e) {
+                throw constructorFailure(AbstractTripleStore.Options.EXTENSION_FACTORY_CLASS, e);
+            } catch (ReflectiveOperationException e) {
                 throw new IllegalArgumentException(
                         AbstractTripleStore.Options.EXTENSION_FACTORY_CLASS, e);
             }
@@ -633,13 +644,12 @@ public class LexiconRelation extends AbstractRelation<BigdataValue>
                 final Class<IInlineURIFactory> urifc = 
                     determineInlineURIFactoryClass();
 
-                uriFactory = urifc.newInstance();
+                uriFactory = urifc.getDeclaredConstructor().newInstance();
                 uriFactory.init(vocab);
 
-            } catch (InstantiationException e) {
-                throw new IllegalArgumentException(
-                        AbstractTripleStore.Options.INLINE_URI_FACTORY_CLASS, e);
-            } catch (IllegalAccessException e) {
+            } catch (InvocationTargetException e) {
+                throw constructorFailure(AbstractTripleStore.Options.INLINE_URI_FACTORY_CLASS, e);
+            } catch (ReflectiveOperationException e) {
                 throw new IllegalArgumentException(
                         AbstractTripleStore.Options.INLINE_URI_FACTORY_CLASS, e);
             }
