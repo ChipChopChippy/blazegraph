@@ -251,20 +251,23 @@ There are code samples and examples to get started with the Blazegraph Database 
 ### Javadocs ###
 Click here to view the lastest [API Javadocs](https://blazegraph.github.io/database/apidocs/index.html).
 
-### Maven Central ###
-Starting with the 2.0.0 release, the Blazegraph Database is available on Maven Central.  To include the core platform and dependencies, include the artifact below in your dependencies.   [Developing with Maven](https://wiki.blazegraph.com/wiki/index.php/MavenNotes) has notes on developing with Blazegraph Database source code and Maven.
+### Maven artifacts ###
+Blazegraph 3 uses the `org.blazegraph3` Maven group. The current version is
+`3.0.0-SNAPSHOT`; build and install it locally before using these coordinates.
+The older `com.blazegraph` artifacts on Maven Central are separate releases.
+To include the core platform and its dependencies:
 
 ```
     <dependency>
-        <groupId>com.blazegraph</groupId>
+        <groupId>org.blazegraph3</groupId>
         <artifactId>bigdata-core</artifactId>
-        <version>2.0.0</version>
+        <version>3.0.0-SNAPSHOT</version>
     </dependency>
     <!-- Use if Tinkerpop 2.5 support is needed ; See also Tinkerpop3 below. -->
     <dependency>
-        <groupId>com.blazegraph</groupId>
+        <groupId>org.blazegraph3</groupId>
         <artifactId>bigdata-blueprints</artifactId>
-        <version>2.0.0</version>
+        <version>3.0.0-SNAPSHOT</version>
     </dependency>
 ```
 
@@ -272,9 +275,9 @@ If you'd just link the Blazegraph Database dependencies without any of the exter
 
 ```
     <dependency>
-        <groupId>com.blazegraph</groupId>
+        <groupId>org.blazegraph3</groupId>
         <artifactId>bigdata-runtime</artifactId>
-        <version>2.0.0</version>
+        <version>3.0.0-SNAPSHOT</version>
     </dependency>
 ```
 
@@ -285,7 +288,10 @@ Starting with 2.0.0, the default context path for deployment is `http://localhos
 The `bigdata-war` and `bigdata-jar` artifacts are included for legacy purposes and use the `/bigdata/` context path.
 
 ### Tinkerpop3 ###
-Tinkerpop3 supports requires Java 1.8 and is now in a separate repository.  See [Tinkerpop3](https://github.com/blazegraph/tinkerpop3).  It is also available as Maven Central artifact.
+The legacy Tinkerpop3 integration is in a separate repository. See
+[Tinkerpop3](https://github.com/blazegraph/tinkerpop3). Its existing Maven
+Central artifact retains its original coordinates; it is not part of this
+Blazegraph 3 build.
 
 ```
     <dependency>
