@@ -25,12 +25,12 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>org.blazegraph3</groupId>
+    <groupId>uk.co.srfsoftware.blazegraph3</groupId>
     <artifactId>blazegraph-parent</artifactId>
     <version>3.0.0-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
-  <groupId>org.blazegraph3</groupId>
+  <groupId>uk.co.srfsoftware.blazegraph3</groupId>
   <artifactId>bigdata-sails-test</artifactId>
   <version>3.0.0-SNAPSHOT</version>
   <packaging>jar</packaging>
@@ -88,7 +88,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
             <configuration>
               <artifactItems>
                 <artifactItem>
-                  <groupId>org.blazegraph3</groupId>
+                  <groupId>uk.co.srfsoftware.blazegraph3</groupId>
                   <artifactId>bigdata-war-html</artifactId>
                   <version>${project.version}</version>
                   <type>war</type>
@@ -148,7 +148,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
   </build>
   <dependencies>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-war-html</artifactId>
       <version>${project.version}</version>
       <type>war</type>
@@ -168,7 +168,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
       <version>${highscalelib.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>blazegraph-colt</artifactId>
       <version>${colt.version}</version>
     </dependency>
@@ -330,17 +330,17 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
       <version>${zookeeper.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-ganglia</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>ctc-striterators</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>dsi-utils</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -350,77 +350,77 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
       <version>${junit4.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>junit-ext</artifactId>
       <version>${junit-ext.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>lgpl-utils</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>rdf-properties</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-util</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-common-util</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>system-utils</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-statics</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-client</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-core</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-core-test</artifactId>
       <version>${project.version}</version>
       <type>test-jar</type>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-rdf-test</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-rdf-test</artifactId>
       <version>${project.version}</version>
       <type>test-jar</type>
     </dependency>
     <!-- TODO:  Factor our main classes.
     <dependency>
-       <groupId>org.blazegraph3</groupId>
+       <groupId>uk.co.srfsoftware.blazegraph3</groupId>
        <artifactId>bigdata-sails</artifactId>
        <version>${project.version}</version>
     </dependency>
 -->
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-gas</artifactId>
       <version>${project.version}</version>
     </dependency>

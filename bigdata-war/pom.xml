@@ -26,12 +26,12 @@ Copyright 2010 by TalkingTrends (Amsterdam, The Netherlands)
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>org.blazegraph3</groupId>
+    <groupId>uk.co.srfsoftware.blazegraph3</groupId>
     <artifactId>blazegraph-artifacts</artifactId>
     <version>3.0.0-SNAPSHOT</version>
     <relativePath>../blazegraph-artifacts/pom.xml</relativePath>
   </parent>
-  <groupId>org.blazegraph3</groupId>
+  <groupId>uk.co.srfsoftware.blazegraph3</groupId>
   <artifactId>bigdata-war</artifactId>
   <version>3.0.0-SNAPSHOT</version>
   <name>Blazegraph WAR (bigdata legacy context path)</name>
@@ -48,7 +48,7 @@ Copyright 2010 by TalkingTrends (Amsterdam, The Netherlands)
           <failOnMissingWebXml>false</failOnMissingWebXml>
           <overlays>
             <overlay>
-              <groupId>org.blazegraph3</groupId>
+              <groupId>uk.co.srfsoftware.blazegraph3</groupId>
               <artifactId>bigdata-war-html</artifactId>
               <includes>
                 <include>WEB-INF/web.xml</include>
@@ -95,14 +95,14 @@ ga('send', 'pageview');
   </reporting>
   <dependencies>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-war-html</artifactId>
       <version>${project.version}</version>
       <type>war</type>
     </dependency>
     <!-- only use the runtime jar here to make it straightforward to upgrade in place -->
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-runtime</artifactId>
       <version>${project.version}</version>
     </dependency>
@@ -189,7 +189,7 @@ ga('send', 'pageview');
       <version>${highscalelib.version}</version>
     </dependency>
     <dependency>
-      <groupId>org.blazegraph3</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>blazegraph-colt</artifactId>
       <version>${colt.version}</version>
     </dependency>

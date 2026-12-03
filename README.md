@@ -252,20 +252,20 @@ There are code samples and examples to get started with the Blazegraph Database 
 Click here to view the lastest [API Javadocs](https://blazegraph.github.io/database/apidocs/index.html).
 
 ### Maven artifacts ###
-Blazegraph 3 uses the `org.blazegraph3` Maven group. The current version is
+Blazegraph 3 uses the `uk.co.srfsoftware.blazegraph3` Maven group. The current version is
 `3.0.0-SNAPSHOT`; build and install it locally before using these coordinates.
 The older `com.blazegraph` artifacts on Maven Central are separate releases.
 To include the core platform and its dependencies:
 
 ```
     <dependency>
-        <groupId>org.blazegraph3</groupId>
+        <groupId>uk.co.srfsoftware.blazegraph3</groupId>
         <artifactId>bigdata-core</artifactId>
         <version>3.0.0-SNAPSHOT</version>
     </dependency>
     <!-- Use if Tinkerpop 2.5 support is needed ; See also Tinkerpop3 below. -->
     <dependency>
-        <groupId>org.blazegraph3</groupId>
+        <groupId>uk.co.srfsoftware.blazegraph3</groupId>
         <artifactId>bigdata-blueprints</artifactId>
         <version>3.0.0-SNAPSHOT</version>
     </dependency>
@@ -275,7 +275,7 @@ If you'd just link the Blazegraph Database dependencies without any of the exter
 
 ```
     <dependency>
-        <groupId>org.blazegraph3</groupId>
+        <groupId>uk.co.srfsoftware.blazegraph3</groupId>
         <artifactId>bigdata-runtime</artifactId>
         <version>3.0.0-SNAPSHOT</version>
     </dependency>
