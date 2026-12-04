@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.StringReader;
+import java.lang.ref.Cleaner;
 import java.nio.charset.Charset;
 import java.nio.charset.IllegalCharsetNameException;
 import java.util.ArrayList;
@@ -93,6 +94,8 @@ import com.bigdata.util.PropertyUtil;
 public class RemoteRepositoryManager extends RemoteRepositoryBase implements AutoCloseable {
 
     private static final transient Logger log = LogManager.getLogger(RemoteRepositoryManager.class);
+
+    private static final Cleaner cleaner = Cleaner.create();
 
     final static String EXCEPTION_MSG = "Class not found for service provider hook. " +
             "Blazegraph specific parser extensions will not be available.";
@@ -162,10 +165,8 @@ public class RemoteRepositoryManager extends RemoteRepositoryBase implements Aut
      */
     private final RemoteTransactionManager transactionManager;
 
-    /**
-     * <code>true</code> iff already closed.
-     */
-    private volatile boolean m_closed = false;
+    private final OwnedResources ownedResources;
+    private final Cleaner.Cleanable cleanable;
 
     /**
      * Show Queries Query Parameter
@@ -470,6 +471,9 @@ public class RemoteRepositoryManager extends RemoteRepositoryBase implements Aut
 
         }
 
+        ownedResources = new OwnedResources(our_httpClient, our_executor);
+        cleanable = cleaner.register(this, ownedResources);
+
         assertHttpClientRunning();
 
         this.transactionManager = new RemoteTransactionManager(this);
@@ -495,76 +499,47 @@ public class RemoteRepositoryManager extends RemoteRepositoryBase implements Aut
 
     }
 
-    /**
-     * {@inheritDoc}
-     * <p>
-     * Ensure resource is closed.
-     * 
-     * @see AutoCloseable
-     * @see <a href="http://trac.bigdata.com/ticket/1207" > Memory leak in
-     *      CI? </a>
-     */
-    @Override
-    protected void finalize() throws Throwable {
-
-        close();
-
-        super.finalize();
-
-    }
-
     @Override
     public void close() throws Exception {
+        ownedResources.close();
+        cleanable.clean();
+    }
 
-        if (m_closed) {
-            // Already closed.
-            return;
+    private static final class OwnedResources implements Runnable {
+        private final HttpClient client;
+        private final ExecutorService executor;
+        private boolean closed;
+
+        private OwnedResources(final HttpClient client, final ExecutorService executor) {
+            this.client = client;
+            this.executor = executor;
         }
 
-
-        if (our_httpClient != null) {
-      
-            /*
-             * This HttpClient was allocated by our constructor. We will shut it
-             * down now (unless it is already stopping or stopped).
-             */
-
-            if (our_httpClient instanceof AutoCloseable) {
-                // The instance is managed by AutoCloseHttpClient or a similar 
-                // class, so close() instead of just stop():
-                ((AutoCloseable) our_httpClient).close();
-            } else {
-                // Not an AutoCloseable, but we should still try to stop it:
-
-                if (!our_httpClient.isStopping() && !our_httpClient.isStopped()) {
-
-                    our_httpClient.stop();
-
+        private synchronized void close() throws Exception {
+            if (closed) {
+                return;
+            }
+            if (client != null) {
+                if (client instanceof AutoCloseable) {
+                    ((AutoCloseable) client).close();
+                } else if (!client.isStopping() && !client.isStopped()) {
+                    client.stop();
                 }
             }
-
-        }
-        
-        // Note that we do not close httpClient here, unless it is 
-        // our_httpClient, because it came as 
-        // a parameter to a constructor, may be shared by multiple 
-        // RemoteRepositoryManager instances and other objects, and 
-        // thus has to be closed elswhere (e.g., QueryEngine.shutdown()).
-        
-        
-
-        if (our_executor != null) {
-
-            /*
-             * This thread pool was allocated by our constructor. Shut it down
-             * now.
-             */
-            our_executor.shutdownNow();
-
+            if (executor != null) {
+                executor.shutdownNow();
+            }
+            closed = true;
         }
 
-        m_closed = true;
-
+        @Override
+        public void run() {
+            try {
+                close();
+            } catch (Exception e) {
+                log.error("Failed to close abandoned remote repository resources", e);
+            }
+        }
     }
 
     @Override

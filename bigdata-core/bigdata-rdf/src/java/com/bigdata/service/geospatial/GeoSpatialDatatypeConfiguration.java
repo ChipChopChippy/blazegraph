@@ -27,6 +27,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 package com.bigdata.service.geospatial;
 
 import java.io.Serializable;
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -102,7 +103,7 @@ public class GeoSpatialDatatypeConfiguration implements Serializable {
                 Class<?> literalSerializerClazz = Class.forName(literalSerializerClass);
                 try {
                     
-                    final Object instance = literalSerializerClazz.newInstance();
+                    final Object instance = literalSerializerClazz.getDeclaredConstructor().newInstance();
                     if (!(instance instanceof IGeoSpatialLiteralSerializer)) {
                         throw new InvalidGeoSpatialDatatypeConfigurationError("Literal serializer class " 
                                 + literalSerializerClass + 
@@ -111,6 +112,14 @@ public class GeoSpatialDatatypeConfiguration implements Serializable {
                     
                     literalSerializer = (IGeoSpatialLiteralSerializer)instance;
                     
+                } catch (InvocationTargetException e) {
+                    final Throwable cause = e.getCause();
+                    if (cause instanceof Error) {
+                        throw (Error) cause;
+                    }
+                    throw new InvalidGeoSpatialDatatypeConfigurationError(
+                            "Literal serializer class " + literalSerializerClass +
+                            " could not be instantiated: " + cause.getMessage());
                 } catch (Exception e) {
                     throw new InvalidGeoSpatialDatatypeConfigurationError(
                             "Literal serializer class " + literalSerializerClass + 

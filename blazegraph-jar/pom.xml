@@ -26,12 +26,12 @@ Copyright 2010 by TalkingTrends (Amsterdam, The Netherlands)
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.blazegraph</groupId>
+    <groupId>uk.co.srfsoftware.blazegraph3</groupId>
     <artifactId>blazegraph-artifacts</artifactId>
     <version>3.0.0-SNAPSHOT</version>
     <relativePath>../blazegraph-artifacts/pom.xml</relativePath>
   </parent>
-  <groupId>com.blazegraph</groupId>
+  <groupId>uk.co.srfsoftware.blazegraph3</groupId>
   <artifactId>blazegraph-jar</artifactId>
   <version>3.0.0-SNAPSHOT</version>
   <name>Blazegraph Executable Jar</name>
@@ -64,7 +64,7 @@ Copyright 2010 by TalkingTrends (Amsterdam, The Netherlands)
             <configuration>
               <artifactItems>
                 <artifactItem>
-                  <groupId>com.blazegraph</groupId>
+                  <groupId>uk.co.srfsoftware.blazegraph3</groupId>
                   <artifactId>bigdata-war-html</artifactId>
                   <version>${project.version}</version>
                   <type>war</type>
@@ -114,13 +114,13 @@ Copyright 2010 by TalkingTrends (Amsterdam, The Netherlands)
             <configuration>
               <filters>
                 <filter>
-                  <artifact>com.blazegraph:rdf-properties</artifact>
+                  <artifact>uk.co.srfsoftware.blazegraph3:rdf-properties</artifact>
                   <includes>
                     <include>**/*</include>
                   </includes>
                 </filter>
                 <filter>
-                  <artifact>com.blazegraph:blazegraph-jar</artifact>
+                  <artifact>uk.co.srfsoftware.blazegraph3:blazegraph-jar</artifact>
                   <includes>
                     <include>**/*</include>
                   </includes>
@@ -194,12 +194,18 @@ ga('send', 'pageview');
   </reporting>
   <dependencies>
     <dependency>
-      <groupId>com.blazegraph</groupId>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>${junit4.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>rdf-properties</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.blazegraph</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-core</artifactId>
       <version>${project.version}</version>
       <exclusions>
@@ -222,7 +228,7 @@ ga('send', 'pageview');
       </exclusions>
     </dependency>
     <dependency>
-      <groupId>com.blazegraph</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-blueprints</artifactId>
       <version>${project.version}</version>
       <exclusions>
@@ -231,22 +237,22 @@ ga('send', 'pageview');
           <artifactId>junit</artifactId>
         </exclusion>
         <exclusion>
-          <groupId>com.blazegraph</groupId>
+          <groupId>uk.co.srfsoftware.blazegraph3</groupId>
           <artifactId>junit-ext</artifactId>
         </exclusion>
         <exclusion>
-          <groupId>com.blazegraph</groupId>
+          <groupId>uk.co.srfsoftware.blazegraph3</groupId>
           <artifactId>bigdata-war-html</artifactId>
         </exclusion>
       </exclusions>
     </dependency>
     <dependency>
-      <groupId>com.blazegraph</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>bigdata-client</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.blazegraph</groupId>
+      <groupId>uk.co.srfsoftware.blazegraph3</groupId>
       <artifactId>vocabularies</artifactId>
       <version>${project.version}</version>
     </dependency>

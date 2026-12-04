@@ -110,6 +110,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
      * 
      * @deprecated by {@link BOp} annotations.
      */
+    @Deprecated
     final public int getChunkOfChunksCapacity() {
         
         return chunkOfChunksCapacity;
@@ -123,6 +124,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
      * 
      * @deprecated by {@link BOp} annotations.
      */
+    @Deprecated
     final public int getChunkCapacity() {
         
         return chunkCapacity;
@@ -138,6 +140,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
      * 
      * @deprecated by {@link BOp} annotations.
      */
+    @Deprecated
     public final long getChunkTimeout() {
 
         return chunkTimeout;
@@ -154,6 +157,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
      * 
      * @deprecated by {@link BOp} annotations.
      */
+    @Deprecated
     public int getFullyBufferedReadThreshold() {
 
         return fullyBufferedReadThreshold;
@@ -168,6 +172,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
      * 
      * @deprecated by {@link BOp} annotations.
      */
+    @Deprecated
     public boolean isForceSerialExecution() {
 
         return forceSerialExecution;
@@ -184,6 +189,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
      * 
      * @deprecated by {@link BOp} annotations.
      */
+    @Deprecated
     public int getMaxParallelSubqueries() {
 
         return maxParallelSubqueries;
@@ -221,6 +227,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * </p>
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String CHUNK_OF_CHUNKS_CAPACITY = BlockingBuffer.class.getName()
                 + ".chunkOfChunksCapacity";
 
@@ -228,6 +235,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * Default for {@link #CHUNK_OF_CHUNKS_CAPACITY}
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String DEFAULT_CHUNK_OF_CHUNKS_CAPACITY = "10"; // was 1000
 
         /**
@@ -241,6 +249,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * @see #CHUNK_OF_CHUNKS_CAPACITY
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String CHUNK_CAPACITY = IBuffer.class.getName() + ".chunkCapacity";
 
         /**
@@ -251,6 +260,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * 
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String DEFAULT_CHUNK_CAPACITY = "100"; // was 100
 
         /**
@@ -261,6 +271,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * 
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String CHUNK_TIMEOUT = BlockingBuffer.class.getName() + ".chunkTimeout";
 
         /**
@@ -269,6 +280,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * @todo this is probably much larger than we want. Try 10ms.
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String DEFAULT_CHUNK_TIMEOUT = "10"; // was 1000
 
         /**
@@ -280,6 +292,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * 
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String FULLY_BUFFERED_READ_THRESHOLD = AccessPath.class
                 .getName()
                 + ".fullyBufferedReadThreadshold";
@@ -290,6 +303,7 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * @todo figure out how good this value is.
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String DEFAULT_FULLY_BUFFERED_READ_THRESHOLD = "200";//""+20*Bytes.kilobyte32;
 
         /**
@@ -345,12 +359,14 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * @todo rename as parallel_rule_execution.
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String FORCE_SERIAL_EXECUTION = ProgramTask.class.getName()
                 + ".forceSerialExecution";
 
         /**
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String DEFAULT_FORCE_SERIAL_EXECUTION = "true";
 
         /**
@@ -361,12 +377,14 @@ abstract public class AbstractResource<E> implements IMutableResource<E> {
          * 
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String MAX_PARALLEL_SUBQUERIES = ProgramTask.class.getName()
                 + ".maxParallelSubqueries";
 
         /**
          * @deprecated by {@link BOp} annotations.
          */
+        @Deprecated
         String DEFAULT_MAX_PARALLEL_SUBQUERIES = "5";
         
     }

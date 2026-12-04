@@ -28,6 +28,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 package com.bigdata.rdf.sail;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
 import org.apache.commons.io.IOUtils;
@@ -197,7 +198,7 @@ WHERE {
     }
 
 	void optimizeQuery(final String queryfile) throws Exception {
-		final String sparql = IOUtils.toString(getClass().getResourceAsStream(queryfile+".rq"));
+		final String sparql = IOUtils.toString(getClass().getResourceAsStream(queryfile+".rq"), StandardCharsets.UTF_8);
 		// try with Bigdata:
 		final BigdataSail sail = getSail();
 		try {

@@ -221,17 +221,6 @@ public class LRUCache<K,T> implements ICachePolicy<K,T>
         return capacity;
     }
     
-    /**
-     * Writes cache performance statistics.
-     */
-    protected void finalize() throws Throwable
-    {
-    
-        if (INFO)
-            log.info(getStatistics());
-        
-    }
-
     public String getStatistics() {
 
         return "LRUCache" + //

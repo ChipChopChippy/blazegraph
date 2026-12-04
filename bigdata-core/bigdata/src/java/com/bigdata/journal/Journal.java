@@ -45,6 +45,7 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -256,9 +257,29 @@ public class Journal extends AbstractJournal implements IConcurrencyManager,
         String READ_POOL_SIZE = Journal.class.getName() + ".readPoolSize";
 
         String DEFAULT_READ_POOL_SIZE = "0";
+
+        /**
+         * Use virtual threads for the journal's shared cached executor.
+         * The read and transaction executors retain their existing limits.
+         */
+        String VIRTUAL_EXECUTOR = Journal.class.getName() + ".virtualExecutor";
+
+        String DEFAULT_VIRTUAL_EXECUTOR = "true";
         
     }
     
+    private static Properties validateVirtualExecutorOption(final Properties properties) {
+        if (properties != null) {
+            final String value = properties.getProperty(Options.VIRTUAL_EXECUTOR);
+            if (value != null && !value.equalsIgnoreCase("true")
+                    && !value.equalsIgnoreCase("false")) {
+                throw new IllegalArgumentException(Options.VIRTUAL_EXECUTOR
+                        + " must be true or false: " + value);
+            }
+        }
+        return properties;
+    }
+
     /**
      * Create or re-open a journal.
      * 
@@ -274,17 +295,20 @@ public class Journal extends AbstractJournal implements IConcurrencyManager,
     public Journal(final Properties properties,
             final Quorum<HAGlue, QuorumService<HAGlue>> quorum) {
 
-        super(properties, quorum);
+        super(validateVirtualExecutorOption(properties), quorum);
         
         isGroupCommit = Boolean.parseBoolean(properties.getProperty(
             Options.GROUP_COMMIT, Options.DEFAULT_GROUP_COMMIT));
 
         tempStoreFactory = new TemporaryStoreFactory(properties);
         
-        executorService = (ThreadPoolExecutor) Executors
-                .newCachedThreadPool(new DaemonThreadFactory(getClass()
-                        .getName()
-                        + ".executorService"));
+        final String executorName = getClass().getName() + ".executorService";
+        final boolean virtualExecutor = Boolean.parseBoolean(properties.getProperty(
+                Options.VIRTUAL_EXECUTOR, Options.DEFAULT_VIRTUAL_EXECUTOR));
+        final ThreadFactory threadFactory = virtualExecutor
+                ? Thread.ofVirtual().name(executorName + "-", 0).factory()
+                : new DaemonThreadFactory(executorName);
+        executorService = (ThreadPoolExecutor) Executors.newCachedThreadPool(threadFactory);
 
 //        if (Boolean.valueOf(properties.getProperty(
 //                Options.COLLECT_QUEUE_STATISTICS,
@@ -3326,6 +3350,7 @@ public class Journal extends AbstractJournal implements IConcurrencyManager,
      * 
      * @see ITransactionService#nextTimestamp()
      */
+    @Deprecated
     final public long nextTimestamp() {
     
         return localTransactionManager.nextTimestamp();

@@ -53,6 +53,32 @@ public class TestMemoryManager2 extends TestCase2 {
         super(name);
     }
 
+    private static class TestPool extends DirectBufferPool {
+        TestPool() {
+            super("memory-manager-cleanup-test", 1, 1024 * 1024);
+        }
+    }
+
+    public void testClearAndCloseReturnBuffers() {
+        final TestPool pool = new TestPool();
+        final MemoryManager manager = new MemoryManager(pool, 1);
+        try {
+            manager.allocate(32, false);
+            assertEquals(1, pool.getAcquiredBufferCount());
+            manager.clear();
+            assertEquals(0, pool.getAcquiredBufferCount());
+
+            manager.allocate(32, false);
+            assertEquals(1, pool.getAcquiredBufferCount());
+            manager.close();
+            assertEquals(0, pool.getAcquiredBufferCount());
+            manager.close();
+            assertEquals(0, pool.getAcquiredBufferCount());
+        } finally {
+            manager.close();
+        }
+    }
+
     /**
      * Verify that nsectors must be positive.
      */

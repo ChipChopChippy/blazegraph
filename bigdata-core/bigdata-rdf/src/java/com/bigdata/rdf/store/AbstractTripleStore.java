@@ -2745,6 +2745,7 @@ abstract public class AbstractTripleStore extends
      * 
      * @deprecated Not even the unit tests should be doing this.
      */
+    @Deprecated
     final public IV getIV(final Value value) {
 
         return getLexiconRelation().getIV(value);
@@ -2903,6 +2904,7 @@ abstract public class AbstractTripleStore extends
      * 
      * @deprecated by {@link #hasStatement(IV, IV, IV, IV)}
      */
+    @Deprecated
     final public boolean hasStatement(final IV s, final IV p, final IV o) {
 
         return hasStatement(s, p, o, null/* c */);
