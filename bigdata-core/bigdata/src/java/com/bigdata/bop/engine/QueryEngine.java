@@ -1419,8 +1419,8 @@ public class QueryEngine implements IQueryPeer, IQueryClient, ICounterSetAccess 
     /** Use a random UUID unless the UUID was specified on the query. */
     private static UUID getQueryUUID(final BOp op) {
 
-        return op.getProperty(QueryEngine.Annotations.QUERY_ID,
-                UUID.randomUUID());
+        final UUID queryId = (UUID) op.getProperty(QueryEngine.Annotations.QUERY_ID);
+        return queryId == null ? UUID.randomUUID() : queryId;
         
     }
 

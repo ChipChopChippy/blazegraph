@@ -20,7 +20,7 @@ public class TestJournalVirtualExecutor extends TestCase {
         return properties;
     }
 
-    public void testPlatformThreadsByDefaultAndOnRollback() throws Exception {
+    public void testDefaultAndPlatformRollback() throws Exception {
         for (String value : new String[] { null, "false" }) {
             final Properties properties = properties();
             if (value != null) {
@@ -30,8 +30,8 @@ public class TestJournalVirtualExecutor extends TestCase {
             try {
                 final ExecutorService executor = journal.getExecutorService();
                 assertTrue(executor instanceof ThreadPoolExecutor);
-                assertFalse(executor.submit(() -> Thread.currentThread().isVirtual())
-                        .get(10, TimeUnit.SECONDS));
+                assertEquals(value == null, executor.submit(() -> Thread.currentThread().isVirtual())
+                        .get(10, TimeUnit.SECONDS).booleanValue());
             } finally {
                 journal.destroy();
             }

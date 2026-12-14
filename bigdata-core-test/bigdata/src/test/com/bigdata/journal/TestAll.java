@@ -60,6 +60,8 @@ public class TestAll extends TestCase {
 
         final TestSuite suite = new TestSuite("journal");
 
+        suite.addTestSuite(TestJournalVirtualExecutor.class);
+
         // test ability of the platform to synchronize writes to disk.
         suite.addTestSuite( TestRandomAccessFileSynchronousWrites.class );
         

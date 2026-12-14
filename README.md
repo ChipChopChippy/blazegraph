@@ -149,9 +149,9 @@ should not be generalized to other workloads.
 
 #### Experimental embedded journal executor ####
 
-Applications embedding a local database can opt the journal's shared executor
-into virtual threads by setting this property before creating the journal or
-`BigdataSail`:
+Applications embedding a local database use virtual threads for the journal's
+shared executor by default. This can also be set explicitly before creating
+the journal or `BigdataSail`:
 
 ```java
 properties.setProperty(Journal.Options.VIRTUAL_EXECUTOR, "true");
@@ -169,8 +169,14 @@ and reuses its virtual workers; it is not a virtual-thread-per-task executor.
 Like the original pool, it has no practical maximum worker count. Virtual
 threads do not remove CPU, memory, or database concurrency constraints, and
 per-thread resources can still be retained. Benchmark and monitor the actual
-workload before enabling it. The code targets Java 21 bytecode; the embedded
-query smoke test also ran on Java 21. Benchmark results follow.
+workload; use the rollback setting if appropriate.
+
+The libraries target Java 21 bytecode and can be used by Java 21 clients.
+On JDK 25, virtual threads automatically benefit from the JVM's improved
+handling of synchronized monitors; native operations and other situations can
+still pin a carrier thread. Query execution also avoids generating a redundant
+secure UUID when the query already has an ID, on both Java 21 and JDK 25.
+Benchmark results follow.
 
 ##### Embedded executor benchmark #####
 
@@ -200,7 +206,7 @@ These short, synthetic runs suggest potential for this workload, but do not
 establish a general speedup or its cause. The host was shared, the platform run
 always preceded the virtual run, and results varied substantially between
 repetitions. CPU, memory, worker counts, cold-disk reads, updates and remote
-services were not measured. The option remains disabled by default.
+services were not measured.
 
 ##### Embedded executor comparison on JDK 25 #####
 

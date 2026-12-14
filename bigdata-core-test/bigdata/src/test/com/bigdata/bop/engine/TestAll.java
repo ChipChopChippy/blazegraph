@@ -104,6 +104,7 @@ public class TestAll extends TestCase {
 
         // test suite for query evaluation (basic JOINs).
         suite.addTestSuite(TestQueryEngine.class);
+        suite.addTestSuite(TestImplicitQueryIds.class);
 
 		/*
 		 * The following integration tests examine the behavior of various
