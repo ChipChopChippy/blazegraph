@@ -47,6 +47,7 @@ public interface IChunkMessage<E> extends IOpMessage {
      * @see <a href="http://sourceforge.net/apps/trac/bigdata/ticket/487"> The
      *      query controller should be discoverable</a>
      */
+    @Deprecated
     IQueryClient getQueryController();
 
     /**

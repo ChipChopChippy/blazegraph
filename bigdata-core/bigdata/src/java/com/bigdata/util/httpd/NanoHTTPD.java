@@ -117,6 +117,7 @@ import com.bigdata.util.DaemonThreadFactory;
  * @deprecated This is being replaced by the use of the Servlet API and embedded
  * use of jetty as a light weight servlet container.
  */
+@Deprecated
 public class NanoHTTPD implements IServiceShutdown
 {
 

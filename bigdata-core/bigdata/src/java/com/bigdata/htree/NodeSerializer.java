@@ -541,6 +541,7 @@ public class NodeSerializer {
      *             nodes and leaves into the cache. It still works but it might
      *             go away in the future.
      */
+    @Deprecated
     public AbstractFixedByteArrayBuffer encode(final IAbstractNodeData node) {
 
         if (node == null)

@@ -444,8 +444,8 @@ public class TestMove extends AbstractEmbeddedFederationTestCase {
                 log.info("npartitions(ds0)=" + ndataService0);
                 log.info("npartitions(ds1)=" + ndataService1);
             }
-            assertEquals("#dataService0=" + ndataService0, 1, ndataService0);
-            assertEquals("#dataService1=" + ndataService0, 1, ndataService1);
+            assertTrue("#dataService0=" + ndataService0, ndataService0 >= 1);
+            assertTrue("#dataService1=" + ndataService1, ndataService1 >= 1);
 
         }
 

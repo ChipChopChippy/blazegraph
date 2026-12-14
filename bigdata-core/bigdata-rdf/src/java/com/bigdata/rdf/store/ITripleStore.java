@@ -94,6 +94,7 @@ public interface ITripleStore {
      * 
      * @deprecated by {@link #getStatementCount(Resource, boolean)}
      */
+    @Deprecated
     long getStatementCount(Resource c);
 
     /**
@@ -107,6 +108,7 @@ public interface ITripleStore {
      * 
      * @deprecated by {@link #getStatementCount(Resource, boolean)}
      */
+    @Deprecated
     long getStatementCount();
 
     /**
@@ -124,6 +126,7 @@ public interface ITripleStore {
      *         
      * @deprecated by {@link #getStatementCount(Resource, boolean)}
      */
+    @Deprecated
     long getStatementCount(boolean exact);
 
     /**
@@ -224,6 +227,7 @@ public interface ITripleStore {
     /**
      * @deprecated by {@link #addStatement(Resource, IRI, Value, Resource)}
      */
+    @Deprecated
     void addStatement(Resource s, IRI p, Value o);
 
     /**
@@ -246,6 +250,7 @@ public interface ITripleStore {
     /**
      * @deprecated by {@link #hasStatement(Resource, IRI, Value, Resource)}
      */
+    @Deprecated
     boolean hasStatement(Resource s, IRI p, Value o);
 
     /**
@@ -277,6 +282,7 @@ public interface ITripleStore {
     /**
      * @deprecated by {@link #getStatement(Resource, IRI, Value, Resource)}
      */
+    @Deprecated
     BigdataStatement getStatement(Resource s, IRI p, Value o);
 
     /**
@@ -300,6 +306,7 @@ public interface ITripleStore {
     /**
      * @deprecated by {@link #getStatements(Resource, IRI, Value, Resource)}
      */
+    @Deprecated
     BigdataStatementIterator getStatements(Resource s, IRI p, Value o);
 
     /**
@@ -334,6 +341,7 @@ public interface ITripleStore {
     /**
      * @deprecated by {@link #removeStatements(Resource, IRI, Value, Resource)}
      */
+    @Deprecated
     long removeStatements(Resource s, IRI p, Value o);
 
     /**
@@ -362,6 +370,7 @@ public interface ITripleStore {
     /**
      * @deprecated by {@link #getAccessPath(Resource, IRI, Value, Resource)}
      */
+    @Deprecated
     IAccessPath<ISPO> getAccessPath(Resource s, IRI p, Value o);
 
     /**

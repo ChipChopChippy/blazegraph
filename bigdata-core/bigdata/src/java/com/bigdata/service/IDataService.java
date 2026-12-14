@@ -489,6 +489,7 @@ public interface IDataService extends ITxCommitProtocol, IService, IRemoteExecut
      *       for streaming reads of up to 64M or more (a record recorded on the
      *       store as identified by the address).
      */
+    @Deprecated
     public IBlock readBlock(IResourceMetadata resource, long addr)
             throws IOException;
 

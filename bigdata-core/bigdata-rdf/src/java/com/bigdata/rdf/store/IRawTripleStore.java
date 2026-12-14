@@ -105,6 +105,7 @@ public interface IRawTripleStore extends ITripleStore {
      * @deprecated This is only used by the unit tests. It is not efficient for
      *             scale-out.
      */
+    @Deprecated
     public IV getIV(Value value);
 
     /**
@@ -120,6 +121,7 @@ public interface IRawTripleStore extends ITripleStore {
      * 
      * @deprecated by {@link SPORelation#getAccessPath(IV, IV, IV)}
      */
+    @Deprecated
     public IAccessPath<ISPO> getAccessPath(IV s, IV p, IV o);
 
     /**
@@ -130,6 +132,7 @@ public interface IRawTripleStore extends ITripleStore {
      * @deprecated by
      *             {@link SPORelation#getAccessPath(SPOKeyOrder, com.bigdata.relation.rule.IPredicate)}
      */
+    @Deprecated
     public IAccessPath<ISPO> getAccessPath(IKeyOrder<ISPO> keyOrder);
 
     /**
@@ -160,6 +163,7 @@ public interface IRawTripleStore extends ITripleStore {
     public ISPO getStatement(IV s, IV p, IV o, IV c);
     
     /** @deprecated does not support quads. */
+    @Deprecated
     public ISPO getStatement(IV s, IV p, IV o);
     
     /**
@@ -223,6 +227,7 @@ public interface IRawTripleStore extends ITripleStore {
      * 
      * @deprecated by {@link SPORelation#insert(IChunkedOrderedIterator)}
      */
+    @Deprecated
     public long addStatements(IChunkedOrderedIterator<ISPO> itr,
             IElementFilter<ISPO> filter);
 
@@ -313,6 +318,7 @@ public interface IRawTripleStore extends ITripleStore {
      * 
      * @deprecated by {@link #toString(IV, IV, IV, IV)}
      */
+    @Deprecated
     public String toString(IV s, IV p, IV o);
 
     /**

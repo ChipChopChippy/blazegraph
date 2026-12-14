@@ -139,6 +139,7 @@ public interface IRelation<E> extends ILocatableResource<IRelation<E>>{
      *             {@link #getKeyOrders()} since they are not a simple 
      *             transform of the original relation.
      */
+    @Deprecated
     Set<String> getIndexNames();
 
     /**

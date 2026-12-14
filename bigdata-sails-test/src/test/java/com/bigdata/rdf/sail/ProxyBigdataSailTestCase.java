@@ -123,8 +123,8 @@ public abstract class ProxyBigdataSailTestCase
 
             }
             try {
-                Class cl = Class.forName(testClass);
-                m_delegate = (Test) cl.newInstance();
+                Class<? extends Test> cl = Class.forName(testClass).asSubclass(Test.class);
+                m_delegate = cl.getDeclaredConstructor().newInstance();
             } catch (Exception ex) {
                 throw new RuntimeException(ex);
             }

@@ -54,6 +54,7 @@ public interface IObjectManager extends INativeTransaction {
      * @deprecated Why do we need this? It should be hidden in how we generate
      *             URIs, not part of the public API.
      */
+    @Deprecated
     UUID getID();
 
     /**

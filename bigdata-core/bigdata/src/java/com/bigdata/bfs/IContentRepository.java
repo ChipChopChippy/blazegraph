@@ -9,6 +9,7 @@ import java.util.Iterator;
  * @version $Id$
  * @deprecated This is part of the BFS support.
  */
+@Deprecated
 public interface IContentRepository 
 {
 

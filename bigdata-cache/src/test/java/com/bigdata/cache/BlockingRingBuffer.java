@@ -52,6 +52,7 @@ import java.util.concurrent.locks.ReentrantLock;
  *             able to combine chunks together when the generic type of the
  *             array is itself an array type.
  */
+@Deprecated
 public class BlockingRingBuffer<E> implements BlockingQueue<E> {
 
     private final RingBuffer<E> buffer;

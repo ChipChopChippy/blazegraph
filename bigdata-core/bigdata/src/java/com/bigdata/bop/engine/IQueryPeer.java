@@ -46,6 +46,7 @@ public interface IQueryPeer extends Remote {
      *             {@link FederatedQueryEngine} within its run() loop where it
      *             accepts {@link IChunkMessage}s.
      */
+    @Deprecated
     void declareQuery(IQueryDecl queryDecl) throws RemoteException;
 
     /**

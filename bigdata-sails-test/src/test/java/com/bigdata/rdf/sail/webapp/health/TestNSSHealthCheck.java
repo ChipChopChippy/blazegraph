@@ -72,10 +72,9 @@ import com.bigdata.util.config.NicUtil;
 public class TestNSSHealthCheck extends TestCase2 {
 
 	/**
-	 * A marker placed into index.html so we can recognize when that page is
-	 * served.
+	 * The Angular root element identifies the workbench index page.
 	 */
-	private static final String JUNIT_TEST_MARKER_INDEX_HTML = "junit test marker: index.html";
+	private static final String WORKBENCH_INDEX_MARKER = "<app-root></app-root>";
 
 	/**
 	 * The executor used by the http client.
@@ -388,7 +387,7 @@ public class TestNSSHealthCheck extends TestCase2 {
 
 		final String content = doGET(m_rootURL);
 
-		assertTrue(content.contains(JUNIT_TEST_MARKER_INDEX_HTML));
+		assertTrue(content.contains(WORKBENCH_INDEX_MARKER));
 
 	}
 
@@ -406,7 +405,7 @@ public class TestNSSHealthCheck extends TestCase2 {
 
 		final String content = doGET(m_serviceURL);
 
-		assertTrue(content.contains(JUNIT_TEST_MARKER_INDEX_HTML));
+		assertTrue(content.contains(WORKBENCH_INDEX_MARKER));
 	}
 
 	/**

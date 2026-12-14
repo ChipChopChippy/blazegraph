@@ -29,6 +29,8 @@ package com.bigdata.rdf.sparql.ast.eval.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.codehaus.jettison.json.JSONArray;
+
 import com.bigdata.rdf.internal.impl.extensions.InvalidGeoSpatialDatatypeConfigurationError;
 import com.bigdata.rdf.sparql.ast.eval.AbstractDataDrivenSPARQLTestCase;
 import com.bigdata.service.geospatial.GeoSpatialConfig;
@@ -56,6 +58,32 @@ public class TestGeoSpatialServiceConfigurationParsing extends AbstractDataDrive
      */ 
     public TestGeoSpatialServiceConfigurationParsing(String name) {
         super(name);
+    }
+
+    public static class FailingSerializer {
+        public FailingSerializer() {
+            throw new IllegalStateException("constructor failed");
+        }
+    }
+
+    public void testSerializerConstructorFailureIsReported() {
+        try {
+            new GeoSpatialDatatypeConfiguration("http://example.org/datatype",
+                    FailingSerializer.class.getName(), new JSONArray());
+            fail("Expected an invalid serializer configuration");
+        } catch (InvalidGeoSpatialDatatypeConfigurationError e) {
+            assertTrue(e.getMessage(), e.getMessage().contains("constructor failed"));
+        }
+    }
+
+    public void testSerializerMustImplementInterface() {
+        try {
+            new GeoSpatialDatatypeConfiguration("http://example.org/datatype",
+                    String.class.getName(), new JSONArray());
+            fail("Expected an invalid serializer configuration");
+        } catch (InvalidGeoSpatialDatatypeConfigurationError e) {
+            assertTrue(e.getMessage(), e.getMessage().contains("does not implement"));
+        }
     }
 
     public void testAcceptSingleDatatypeConfig() {

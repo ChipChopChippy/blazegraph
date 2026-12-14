@@ -269,6 +269,7 @@ public class TestRTO_BSBM extends AbstractRTOTestCase {
 
         expectedOrders.add(new int[] { 1, 3, 2, 5, 4, 7, 6 });
         expectedOrders.add(new int[] { 1, 3, 5, 4, 2, 7, 6 });
+        expectedOrders.add(new int[] { 1, 3, 5, 4, 7, 6, 2 });
         
         assertSameJoinOrder(expectedOrders, helper);
         

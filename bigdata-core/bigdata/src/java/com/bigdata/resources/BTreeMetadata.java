@@ -185,6 +185,7 @@ class BTreeMetadata {
      *             same time, make sure that those tasks will not accept a view
      *             unless it is a {@link #compactView}.
      */
+    @Deprecated
     public final boolean mandatoryMerge;
 
     /**

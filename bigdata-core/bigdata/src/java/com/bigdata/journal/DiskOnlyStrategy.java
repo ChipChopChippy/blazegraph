@@ -160,6 +160,7 @@ import com.bigdata.util.Bytes;
  * 
  * @deprecated This has been replaced by {@link WORMStrategy}.
  */
+@Deprecated
 public class DiskOnlyStrategy extends AbstractBufferStrategy implements
         IDiskBasedStrategy {
     

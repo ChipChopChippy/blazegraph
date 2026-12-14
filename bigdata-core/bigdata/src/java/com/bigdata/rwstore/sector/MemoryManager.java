@@ -28,6 +28,7 @@ import java.io.DataInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.ref.Cleaner;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -82,6 +83,8 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
 
 	private static final Logger log = LogManager.getLogger(MemoryManager.class);
 
+    private static final Cleaner cleaner = Cleaner.create();
+
     private static final Logger txLog = LogManager.getLogger("com.bigdata.txLog");
 
     /**
@@ -122,6 +125,8 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
 	 * this {@link MemoryManager} instance.
 	 */
     private final ArrayList<IBufferAccess> m_resources;
+
+    private final Cleaner.Cleanable cleanable;
 	
 	/**
      * The lock used to serialize all allocation/deallocation requests. This is
@@ -211,8 +216,8 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
      * may not be returned to the backing pool until the top-level allocation
      * context is cleared.
      * <p>
-     * Any storage allocated by this instance will be released no later than
-     * when the instance is {@link #finalize() finalized}. Storage may be
+     * Storage is released when this instance is closed and, as a fallback,
+     * after it becomes unreachable. Storage may also be
      * returned to the pool within the life cycle of the {@link MemoryManager}
      * using {@link #clear()}. Nested allocation contexts may be created and
      * managed using {@link #createAllocationContext()}.
@@ -255,8 +260,8 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
 	 * may not be returned to the backing pool until the top-level allocation
 	 * context is cleared.
 	 * <p>
-	 * Any storage allocated by this instance will be released no later than
-	 * when the instance is {@link #finalize() finalized}. Storage may be
+	 * Storage is released when this instance is closed and, as a fallback,
+	 * after it becomes unreachable. Storage may also be
 	 * returned to the pool within the life cycle of the {@link MemoryManager}
 	 * using {@link #clear()}. Nested allocation contexts may be created and
 	 * managed using {@link #createAllocationContext()}.
@@ -306,8 +311,8 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
      * may not be returned to the backing pool until the top-level allocation
      * context is cleared.
      * <p>
-     * Any storage allocated by this instance will be released no later than
-     * when the instance is {@link #finalize() finalized}. Storage may be
+     * Storage is released when this instance is closed and, as a fallback,
+     * after it becomes unreachable. Storage may also be
      * returned to the pool within the life cycle of the {@link MemoryManager}
      * using {@link #clear()}. Nested allocation contexts may be created and
      * managed using {@link #createAllocationContext()}.
@@ -354,6 +359,7 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
 		m_blocks = blocks;
 		
 		m_resources = new ArrayList<IBufferAccess>();
+        cleanable = cleaner.register(this, new BufferCleanup(m_resources, m_allocationLock));
 		
 		m_sectorSize = pool.getBufferCapacity();
 		
@@ -368,35 +374,52 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
 
 	}
 
-    @Override
-	protected void finalize() throws Throwable {
-		// release to pool.
-		releaseDirectBuffers();
-	}
+    private static final class BufferCleanup implements Runnable {
+        private final ArrayList<IBufferAccess> resources;
+        private final ReentrantReadWriteLock allocationLock;
+
+        private BufferCleanup(final ArrayList<IBufferAccess> resources,
+                final ReentrantReadWriteLock allocationLock) {
+            this.resources = resources;
+            this.allocationLock = allocationLock;
+        }
+
+        @Override
+        public void run() {
+            final Lock lock = allocationLock.writeLock();
+            lock.lock();
+            try {
+                releaseDirectBuffers(resources);
+            } finally {
+                lock.unlock();
+            }
+        }
+    }
 
 	/**
 	 * Releases the backing direct buffers.
 	 * <p>
-	 * Note: Other than {@link #finalize()}, the caller MUST hold the
-	 * {@link #m_allocationLock}.
-	 * 
-	 * @throws Throwable
+	 * The caller must hold the {@link #m_allocationLock}.
 	 */
 	private void releaseDirectBuffers() {
+        releaseDirectBuffers(m_resources);
+    }
+
+    private static void releaseDirectBuffers(final ArrayList<IBufferAccess> resources) {
 		// release to pool.
-		for (int i = 0; i < m_resources.size(); i++) {
-			final IBufferAccess buf = m_resources.get(i);
+		for (int i = 0; i < resources.size(); i++) {
+			final IBufferAccess buf = resources.get(i);
 			if (buf != null) {
 				try {
 					buf.release();
 				} catch (InterruptedException e) {
 					log.error("Unable to release direct buffers", e);
 				} finally {
-					m_resources.set(i, null);
+					resources.set(i, null);
 				}
 			}
 		}
-		m_resources.clear();
+		resources.clear();
 	}
 
 	/**
@@ -1313,6 +1336,7 @@ public class MemoryManager implements IMemoryManager, ISectorManager {
                 if(log.isDebugEnabled())
                     log.debug("MemoryManager is closed.");
                 clear(); // releasing direct buffers
+                cleanable.clean();
             }
         } finally {
         	lock.unlock();

@@ -429,6 +429,7 @@ abstract public class AbstractBTreeTupleCursor<I extends AbstractBTree, L extend
      * 
      * @deprecated This is never used.
      */
+    @Deprecated
     abstract protected AbstractCursorPosition<L, E> newTemporaryPosition(ICursorPosition<L, E> p);
     
     /**
