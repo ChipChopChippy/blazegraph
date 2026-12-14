@@ -71,7 +71,7 @@ renewal on authentication alone does not provide CSRF protection.
 ### Building the code ###
 As a quick start, run `mvn install -DskipTests` or the utility script `./scripts/mavenInstall.sh `.
 
-Blazegraph 3 requires JDK 27 or later to build and run the server. Java
+Blazegraph 3 requires JDK 25 or later to build and run the server. Java
 libraries are compiled for Java 21 so that Java 21 clients can use them.
 To build the standalone executable JAR, run
 `mvn -PDeployment -pl blazegraph-jar -am package -DskipTests`. Start it with

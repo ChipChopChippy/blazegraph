@@ -2,7 +2,7 @@ package com.bigdata.rdf.sail.webapp;
 
 final class ServerRuntime {
 
-    private static final int MINIMUM_JAVA_VERSION = 27;
+    private static final int MINIMUM_JAVA_VERSION = 25;
 
     private ServerRuntime() {
     }

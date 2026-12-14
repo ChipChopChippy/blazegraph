@@ -423,15 +423,15 @@ Copyright 2010 by TalkingTrends (Amsterdam, The Netherlands)
         <version>3.6.2</version>
         <executions>
           <execution>
-            <id>require-java-27</id>
+            <id>require-java-25</id>
             <goals>
               <goal>enforce</goal>
             </goals>
             <configuration>
               <rules>
                 <requireJavaVersion>
-                  <version>[27,)</version>
-                  <message>Building Blazegraph requires JDK 27 or later.</message>
+                  <version>[25,)</version>
+                  <message>Building Blazegraph requires JDK 25 or later.</message>
                 </requireJavaVersion>
               </rules>
             </configuration>
