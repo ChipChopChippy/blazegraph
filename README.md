@@ -268,6 +268,23 @@ The Maven build also compiles the Angular 22 and Angular Material 3 Workbench
 included in the WAR. The previous jQuery Workbench remains available at
 `/legacy.html`.
 
+#### Publishing the executable JAR ####
+
+The manually triggered **Publish executable to Maven Central** GitHub Actions
+workflow builds and publishes `uk.co.srfsoftware.blazegraph3:blazegraph-jar:3.0.0`.
+It publishes only the standalone shaded JAR, not the other Maven modules. The
+published sources and Javadoc cover the executable module.
+
+Before running it, verify the namespace in Sonatype Central Portal, register the
+public GPG key with a public keyserver, and configure the `maven-central` GitHub
+Actions environment with secrets `CENTRAL_USERNAME` and `CENTRAL_PASSWORD`
+(the Central Portal user token), `MAVEN_GPG_PRIVATE_KEY` (ASCII-armored private
+key), and `MAVEN_GPG_PASSPHRASE`. Protect the environment with reviewers as
+appropriate: running the workflow publishes an immutable release. The workflow
+uses the selected ref and temporarily sets the reactor version to `3.0.0`;
+it does not commit or tag that ref. Change the version in the workflow and
+`.github/central-publishing/pom.xml` together for a subsequent release.
+
 See the [Maven getting started guide](https://maven.apache.org/guides/getting-started/index.html)
 for general Maven usage and the [parent POM](pom.xml) for this project's build
 configuration.
