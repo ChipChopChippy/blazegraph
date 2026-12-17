@@ -95,7 +95,16 @@ ga('send', 'pageview');
           <groupId>org.eclipse.rdf4j</groupId>
           <artifactId>*</artifactId>
         </exclusion>
+        <exclusion>
+          <groupId>org.glassfish</groupId>
+          <artifactId>jakarta.json</artifactId>
+        </exclusion>
       </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.parsson</groupId>
+      <artifactId>parsson</artifactId>
+      <version>1.0.5</version>
     </dependency>
     <!-- Included for RDFa support -->
     <dependency>

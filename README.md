@@ -73,6 +73,18 @@ As a quick start, run `mvn install -DskipTests` or the utility script `./scripts
 
 Blazegraph 3 requires JDK 25 or later to build and run the server. Java
 libraries are compiled for Java 21 so that Java 21 clients can use them.
+Legacy Log4j 1.x API calls are bridged to Log4j 2; the Log4j 1.x socket server,
+JMS appender and JDBC appender are no longer included.
+The Rexster integration no longer bundles Jersey's legacy JSON provider or
+Jackson 1.x; applications relying on that provider must migrate their JSON
+integration.
+
+The executable still includes Commons Collections 3.2.2, whose `SetUniqueList`
+can recurse indefinitely when a list is added to itself (Sonatype
+`sonatype-2024-3350`). Avoid passing untrusted self-referential collections to
+that API. Log4j's serialization filters are not a security boundary: do not
+deserialize untrusted Java-serialized log events (`sonatype-2026-006746`).
+
 To build the standalone executable JAR, run
 `mvn -PDeployment -pl blazegraph-jar -am package -DskipTests`. Start it with
 `java -jar blazegraph-jar/target/blazegraph-jar-3.0.0-SNAPSHOT.jar` and open
