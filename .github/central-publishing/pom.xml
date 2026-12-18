@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>uk.co.srfsoftware.blazegraph3</groupId>
   <artifactId>blazegraph-jar</artifactId>
-  <version>3.0.0</version>
+  <version>3.0.1</version>
   <name>Blazegraph Executable Jar</name>
   <description>Standalone executable Blazegraph database server.</description>
   <url>https://github.com/ChipChopChippy/blazegraph</url>
