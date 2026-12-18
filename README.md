@@ -87,7 +87,7 @@ deserialize untrusted Java-serialized log events (`sonatype-2026-006746`).
 
 To build the standalone executable JAR, run
 `mvn -PDeployment -pl blazegraph-jar -am package -DskipTests`. Start it with
-`java -jar blazegraph-jar/target/blazegraph-jar-3.0.0-SNAPSHOT.jar` and open
+`java -jar blazegraph-jar/target/blazegraph-jar-3.0.1-SNAPSHOT.jar` and open
 `http://localhost:9999/blazegraph/`. The build skips tests and uses the current
 snapshot version; it is not a published release.
 
@@ -96,7 +96,7 @@ snapshot version; it is not a published release.
 The standalone executable JAR can opt into Jetty virtual-thread request dispatch:
 
 ```
-java -Dblazegraph.virtualThreads.enabled=true -jar blazegraph-jar/target/blazegraph-jar-3.0.0-SNAPSHOT.jar
+java -Dblazegraph.virtualThreads.enabled=true -jar blazegraph-jar/target/blazegraph-jar-3.0.1-SNAPSHOT.jar
 ```
 
 This is disabled by default; omit the property or set it to `false` to roll back.
@@ -283,7 +283,7 @@ included in the WAR. The previous jQuery Workbench remains available at
 #### Publishing the executable JAR ####
 
 The manually triggered **Publish executable to Maven Central** GitHub Actions
-workflow builds and publishes `uk.co.srfsoftware.blazegraph3:blazegraph-jar:3.0.0`.
+workflow builds and publishes `uk.co.srfsoftware.blazegraph3:blazegraph-jar:3.0.1`.
 It publishes only the standalone shaded JAR, not the other Maven modules. The
 published sources and Javadoc cover the executable module.
 
@@ -293,7 +293,7 @@ Actions environment with secrets `CENTRAL_USERNAME` and `CENTRAL_PASSWORD`
 (the Central Portal user token), `MAVEN_GPG_PRIVATE_KEY` (ASCII-armored private
 key), and `MAVEN_GPG_PASSPHRASE`. Protect the environment with reviewers as
 appropriate: running the workflow publishes an immutable release. The workflow
-uses the selected ref and temporarily sets the reactor version to `3.0.0`;
+uses the selected ref and temporarily sets the reactor version to `3.0.1`;
 it does not commit or tag that ref. Change the version in the workflow and
 `.github/central-publishing/pom.xml` together for a subsequent release.
 
@@ -312,7 +312,7 @@ is available for historical reference; it does not document Blazegraph 3.
 
 ### Maven artifacts ###
 Blazegraph 3 uses the `uk.co.srfsoftware.blazegraph3` Maven group. The current version is
-`3.0.0-SNAPSHOT`; build and install it locally before using these coordinates.
+`3.0.1-SNAPSHOT`; build and install it locally before using these coordinates.
 The older `com.blazegraph` artifacts on Maven Central are separate releases.
 To include the core platform and its dependencies:
 
@@ -320,13 +320,13 @@ To include the core platform and its dependencies:
     <dependency>
         <groupId>uk.co.srfsoftware.blazegraph3</groupId>
         <artifactId>bigdata-core</artifactId>
-        <version>3.0.0-SNAPSHOT</version>
+        <version>3.0.1-SNAPSHOT</version>
     </dependency>
     <!-- Use if Tinkerpop 2.5 support is needed ; See also Tinkerpop3 below. -->
     <dependency>
         <groupId>uk.co.srfsoftware.blazegraph3</groupId>
         <artifactId>bigdata-blueprints</artifactId>
-        <version>3.0.0-SNAPSHOT</version>
+        <version>3.0.1-SNAPSHOT</version>
     </dependency>
 ```
 
@@ -336,7 +336,7 @@ If you'd just link the Blazegraph Database dependencies without any of the exter
     <dependency>
         <groupId>uk.co.srfsoftware.blazegraph3</groupId>
         <artifactId>bigdata-runtime</artifactId>
-        <version>3.0.0-SNAPSHOT</version>
+        <version>3.0.1-SNAPSHOT</version>
     </dependency>
 ```
 

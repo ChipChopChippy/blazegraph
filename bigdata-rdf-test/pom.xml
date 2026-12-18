@@ -28,12 +28,12 @@ Copyright 2010 by TalkingTrends (Amsterdam, The Netherlands)
   <parent>
     <groupId>uk.co.srfsoftware.blazegraph3</groupId>
     <artifactId>blazegraph-parent</artifactId>
-    <version>3.0.0-SNAPSHOT</version>
+    <version>3.0.1-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <groupId>uk.co.srfsoftware.blazegraph3</groupId>
   <artifactId>bigdata-rdf-test</artifactId>
-  <version>3.0.0-SNAPSHOT</version>
+  <version>3.0.1-SNAPSHOT</version>
   <packaging>jar</packaging>
   <name>Blazegraph RDF Tests</name>
   <description>Blazegraph(TM) RDF Test Suites</description>
