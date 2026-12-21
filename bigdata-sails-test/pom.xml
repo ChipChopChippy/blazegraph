@@ -27,12 +27,12 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
   <parent>
     <groupId>uk.co.srfsoftware.blazegraph3</groupId>
     <artifactId>blazegraph-parent</artifactId>
-    <version>3.0.2-SNAPSHOT</version>
+    <version>3.0.1-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <groupId>uk.co.srfsoftware.blazegraph3</groupId>
   <artifactId>bigdata-sails-test</artifactId>
-  <version>3.0.2-SNAPSHOT</version>
+  <version>3.0.1-SNAPSHOT</version>
   <packaging>jar</packaging>
   <name>Blazegraph Sail Tests</name>
   <description>Blazegraph(TM) SAIL Test Suites</description>

@@ -23,15 +23,15 @@ jobs:
           gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
       - name: Set release version
-        run: mvn -B -ntp -PDeployment org.codehaus.mojo:versions-maven-plugin:2.19.1:set -DnewVersion=3.0.2 -DprocessAllModules=true -DgenerateBackupPoms=false
+        run: mvn -B -ntp -PDeployment org.codehaus.mojo:versions-maven-plugin:2.19.1:set -DnewVersion=3.0.1 -DprocessAllModules=true -DgenerateBackupPoms=false
       - name: Build and test standalone server
         run: mvn -B -ntp -PDeployment -pl blazegraph-jar -am -Dtest=TestServerRuntime,TestVirtualThreadRequestDispatch -DfailIfNoTests=false package
       - name: Prepare sources and Javadoc
         run: |
           mkdir -p .github/central-publishing/target/javadoc
-          jar --create --file .github/central-publishing/target/blazegraph-jar-3.0.2-sources.jar -C blazegraph-jar/src/main/java . -C blazegraph-jar/src/main/resources .
-          javadoc -quiet -Xdoclint:none -classpath blazegraph-jar/target/blazegraph-jar-3.0.2.jar -d .github/central-publishing/target/javadoc blazegraph-jar/src/main/java/com/bigdata/rdf/sail/webapp/*.java
-          jar --create --file .github/central-publishing/target/blazegraph-jar-3.0.2-javadoc.jar -C .github/central-publishing/target/javadoc .
+          jar --create --file .github/central-publishing/target/blazegraph-jar-3.0.1-sources.jar -C blazegraph-jar/src/main/java . -C blazegraph-jar/src/main/resources .
+          javadoc -quiet -Xdoclint:none -classpath blazegraph-jar/target/blazegraph-jar-3.0.1.jar -d .github/central-publishing/target/javadoc blazegraph-jar/src/main/java/com/bigdata/rdf/sail/webapp/*.java
+          jar --create --file .github/central-publishing/target/blazegraph-jar-3.0.1-javadoc.jar -C .github/central-publishing/target/javadoc .
       - name: Sign and publish
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}

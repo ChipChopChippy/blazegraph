@@ -20,12 +20,12 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
   <parent>
     <groupId>uk.co.srfsoftware.blazegraph3</groupId>
     <artifactId>blazegraph-parent</artifactId>
-    <version>3.0.2-SNAPSHOT</version>
+    <version>3.0.1-SNAPSHOT</version>
     <relativePath>../pom.xml</relativePath>
   </parent>
   <groupId>uk.co.srfsoftware.blazegraph3</groupId>
   <artifactId>junit-ext</artifactId>
-  <version>3.0.2-SNAPSHOT</version>
+  <version>3.0.1-SNAPSHOT</version>
   <name>Blazegraph Junit Extensions</name>
   <description>Blazegraph JUnit Extensions</description>
   <packaging>jar</packaging>

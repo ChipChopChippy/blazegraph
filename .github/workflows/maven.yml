@@ -43,7 +43,7 @@ jobs:
 
     - name: Verify server rejects Java 21
       run: |
-        if java -jar blazegraph-jar/target/blazegraph-jar-3.0.2-SNAPSHOT.jar > server-java21.log 2>&1; then
+        if java -jar blazegraph-jar/target/blazegraph-jar-3.0.1-SNAPSHOT.jar > server-java21.log 2>&1; then
           echo "Server unexpectedly started on Java 21"
           exit 1
         fi
