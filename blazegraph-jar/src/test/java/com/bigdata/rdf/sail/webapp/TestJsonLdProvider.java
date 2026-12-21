@@ -3,6 +3,7 @@ package com.bigdata.rdf.sail.webapp;
 import java.io.StringReader;
 
 import jakarta.json.Json;
+import jakarta.json.JsonException;
 import jakarta.json.spi.JsonProvider;
 import jakarta.json.stream.JsonParser;
 
@@ -38,6 +39,18 @@ public class TestJsonLdProvider extends TestCase {
             fail("Expected deeply nested JSON to be rejected");
         } catch (RuntimeException expected) {
             assertTrue(expected.getMessage().contains("too deeply nested"));
+        }
+    }
+
+    public void testJsonReaderRejectsExcessiveDocumentLengthByDefault() {
+        final String json = " ".repeat(15_000_001) + "0";
+        try (JsonParser parser = Json.createParser(new StringReader(json))) {
+            while (parser.hasNext())
+                parser.next();
+            fail("Expected the default parsing limit to reject the document");
+        } catch (JsonException expected) {
+            assertTrue(expected.getMessage().contains("15,000,000")
+                    || expected.getMessage().contains("15000000"));
         }
     }
 }
